@@ -38,7 +38,8 @@ MessageCounts count_messages(const std::vector<unsigned char>& data) {
   while (data.size() - pos >= kLengthSize) {
     const std::size_t length = (std::size_t{data[pos]} << 8) | data[pos + 1];
     if (length == 0) {
-      throw std::runtime_error("Message length is zero at byte " + std::to_string(pos));
+      throw std::runtime_error("Message length is zero at byte " +
+                               std::to_string(pos));
     }
     if (pos + length + kLengthSize > data.size()) {
       throw std::runtime_error("Message cut at byte " + std::to_string(pos));
@@ -49,7 +50,8 @@ MessageCounts count_messages(const std::vector<unsigned char>& data) {
     pos += length + kLengthSize;
   }
   if (data.size() - pos == 1) {
-    throw std::runtime_error("One byte left over at byte " + std::to_string(pos));
+    throw std::runtime_error("One byte left over at byte " +
+                             std::to_string(pos));
   }
   return counts;
 }

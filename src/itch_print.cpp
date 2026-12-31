@@ -1,8 +1,10 @@
-#include "load_file.h"
 #include <exception>
 #include <iostream>
 
-int main (int argc, char** argv) {
+#include "decode.h"
+#include "load_file.h"
+
+int main(int argc, char** argv) {
   if (argc < 2) {
     std::cerr << "Usage: itch_print <file>\n";
     return 1;
